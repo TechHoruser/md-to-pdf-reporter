@@ -37,6 +37,25 @@ Subsección con una lista de viñetas:
 * Prueba 2
 * Prueba 3
 
+# Bloques destacados (callouts)
+
+Puedes resaltar un párrafo o bloque completo usando comandos `/<tipo>-start` … `/<tipo>-end`. Soporta contenido multilínea (listas, **negritas**, `código`, etc.).
+
+/important-start
+Este es un bloque **importante** con varias líneas:
+
+* Soporta listas
+* Soporta `código` y **negrita**
+/important-end
+
+/warning-start Revisa antes de desplegar
+Comprueba la configuración de producción antes de continuar.
+/warning-end
+
+Tipos disponibles: `important`, `warning`, `danger`, `note`, `info`, `tip`, `success`, `quote`.
+
+/tip-line Usa la variante de una sola línea con `/<tipo>-line` para avisos breves.
+
 # Ejemplos de Chart.js
 
 A continuación se muestran ejemplos de cada tipo de gráfico soportado por Chart.js:
