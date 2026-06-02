@@ -79,9 +79,14 @@ body {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    line-height: 1.0;
+    line-height: 1.1;
     margin-bottom: 0px;
     text-align: center;
+    /* Evitar que títulos largos se recorten o desborden la portada */
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
 }
 
 .cover-metadata {
