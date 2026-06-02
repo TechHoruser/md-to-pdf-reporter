@@ -199,6 +199,37 @@ body {
 .content table th { background: var(--main-color); color: white; font-weight: 600; border-bottom: 2px solid var(--main-color); }
 .content img { display: block; margin-left: auto; margin-right: auto; max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
 
+/* --- CALLOUTS / BLOQUES DESTACADOS --- */
+.content .callout {
+    margin: 18px 0 24px;
+    padding: 14px 18px;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid var(--callout-accent, var(--main-color));
+    border-radius: 10px;
+    background: var(--callout-bg, #f8fafc);
+    page-break-inside: avoid;
+}
+.content .callout .callout-title {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--callout-accent, var(--main-color));
+}
+.content .callout .callout-body > :first-child { margin-top: 0; }
+.content .callout .callout-body > :last-child { margin-bottom: 0; }
+
+.content .callout-important { --callout-accent: #d97706; --callout-bg: #fffbeb; }
+.content .callout-warning   { --callout-accent: #ea580c; --callout-bg: #fff7ed; }
+.content .callout-danger    { --callout-accent: #dc2626; --callout-bg: #fef2f2; }
+.content .callout-note      { --callout-accent: #2563eb; --callout-bg: #eff6ff; }
+.content .callout-info      { --callout-accent: #0891b2; --callout-bg: #ecfeff; }
+.content .callout-tip       { --callout-accent: #059669; --callout-bg: #ecfdf5; }
+.content .callout-success   { --callout-accent: #16a34a; --callout-bg: #f0fdf4; }
+.content .callout-quote     { --callout-accent: #64748b; --callout-bg: #f8fafc; }
+.content .callout-quote .callout-body { font-style: italic; color: #475569; }
+
 /* --- FOOTER --- */
 </style>
 </head>
