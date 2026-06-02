@@ -74,11 +74,14 @@ body {
 .cover-title {
     font-size: 56px;
     font-weight: 700;
-    /* Gradient title using root palette */
-    background: var(--main-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    /* Título en color primario con subrayado en color secundario.
+       Se evita el degradado con background-clip: text porque al exportar a PDF
+       fallaba de forma intermitente (texto recortado o rectángulo sólido). */
+    color: var(--main-color);
+    text-decoration: underline;
+    text-decoration-color: var(--secondary-color);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 8px;
     line-height: 1.1;
     margin-bottom: 0px;
     text-align: center;
