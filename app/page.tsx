@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ConfigPanel } from '@/components/ConfigPanel';
-import { HeadingPromoteModal } from '@/components/HeadingPromoteModal';
 import { MarkdownEditor } from '@/components/MarkdownEditor';
 import { MetadataConflictModal } from '@/components/MetadataConflictModal';
 import { MissingTitleModal } from '../components/MissingTitleModal';
@@ -13,21 +12,20 @@ import { useConfig } from '@/contexts/ConfigContext';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import {
-  analyzeHeadingStructure,
   applyResolvedMetadata,
   ensureMetadataFrontmatter,
+  extractTitle,
   getEffectiveMetadata,
   getMetadataConflicts,
+  insertTitleHeading,
   normalizeDashedCodeFences,
   parseLeadingMetadata,
-  promoteHeadings,
   SUPPORTED_METADATA_KEYS,
   type MetadataConflict,
   type MetadataKey
 } from '@/lib/markdownMetadata';
 
 const starterMarkdown = `---
-title: Report Title
 author: Author
 company: Company
 version: 1.0
@@ -75,8 +73,6 @@ export default function Home() {
   >({});
   const [pendingMarkdown, setPendingMarkdown] = useState<string | null>(null);
   const [conflictModalOpen, setConflictModalOpen] = useState(false);
-  const [headingPromoteModalOpen, setHeadingPromoteModalOpen] = useState(false);
-  const [pendingMarkdownForHeadings, setPendingMarkdownForHeadings] = useState<string | null>(null);
   const [missingTitleModalOpen, setMissingTitleModalOpen] = useState(false);
   const [pendingMarkdownForTitle, setPendingMarkdownForTitle] = useState<string | null>(null);
   const [shareModalOpen, setShareModalOpen] = useState(false);
@@ -107,7 +103,7 @@ export default function Home() {
         },
         body: JSON.stringify({
           markdown: sourceMarkdown,
-          title: metadataValues.title,
+          title: extractTitle(sourceMarkdown) || undefined,
           version: metadataValues.version || '1.0',
           date: metadataValues.date,
           mainColor: metadataValues['main-color'],
@@ -178,20 +174,12 @@ export default function Home() {
       setMarkdown(ensuredMarkdown);
     }
 
-    const parsed = parseLeadingMetadata(ensuredMarkdown);
-    const titleValue = parsed.metadata.title?.value?.trim();
+    const titleValue = extractTitle(ensuredMarkdown);
     if (!titleValue) {
       setPendingMarkdownForTitle(ensuredMarkdown);
       setMissingTitleModalOpen(true);
       setStatus('idle');
       setStatusMessage('Title is required');
-      return;
-    }
-
-    const { h1Count, h2Count } = analyzeHeadingStructure(ensuredMarkdown);
-    if (h1Count === 1 && h2Count >= 2) {
-      setPendingMarkdownForHeadings(ensuredMarkdown);
-      setHeadingPromoteModalOpen(true);
       return;
     }
 
@@ -221,7 +209,7 @@ export default function Home() {
   }, [getConfigMetadata, isReady, markdown, setMarkdown]);
 
   useEffect(() => {
-    if (!autoGenerate || !canGenerate || conflictModalOpen || headingPromoteModalOpen || missingTitleModalOpen) {
+    if (!autoGenerate || !canGenerate || conflictModalOpen || missingTitleModalOpen) {
       return;
     }
 
@@ -232,7 +220,6 @@ export default function Home() {
     conflictModalOpen,
     debouncedMarkdown,
     generatePdf,
-    headingPromoteModalOpen,
     missingTitleModalOpen
   ]);
 
@@ -286,23 +273,6 @@ export default function Home() {
     }
   };
 
-  const handleKeepHeadings = async () => {
-    if (!pendingMarkdownForHeadings) return;
-    const md = pendingMarkdownForHeadings;
-    setPendingMarkdownForHeadings(null);
-    setHeadingPromoteModalOpen(false);
-    await continueGeneratePdf(md);
-  };
-
-  const handlePromoteHeadings = async () => {
-    if (!pendingMarkdownForHeadings) return;
-    const promoted = promoteHeadings(pendingMarkdownForHeadings);
-    setMarkdown(promoted);
-    setPendingMarkdownForHeadings(null);
-    setHeadingPromoteModalOpen(false);
-    await continueGeneratePdf(promoted);
-  };
-
   const handleCancelMissingTitle = () => {
     setMissingTitleModalOpen(false);
     setPendingMarkdownForTitle(null);
@@ -315,9 +285,7 @@ export default function Home() {
       return;
     }
 
-    const updatedMarkdown = applyResolvedMetadata(pendingMarkdownForTitle, {
-      title: title.trim()
-    });
+    const updatedMarkdown = insertTitleHeading(pendingMarkdownForTitle, title);
 
     setMarkdown(updatedMarkdown);
     setMissingTitleModalOpen(false);
@@ -401,14 +369,6 @@ export default function Home() {
         onSelect={handleSelectConflict}
         onCancel={handleCancelConflicts}
         onConfirm={handleConfirmConflicts}
-      />
-
-      <HeadingPromoteModal
-        open={headingPromoteModalOpen}
-        h1Count={1}
-        h2Count={pendingMarkdownForHeadings ? analyzeHeadingStructure(pendingMarkdownForHeadings).h2Count : 0}
-        onKeep={handleKeepHeadings}
-        onPromote={handlePromoteHeadings}
       />
 
       <MissingTitleModal

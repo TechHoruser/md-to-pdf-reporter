@@ -1,16 +1,17 @@
 ---
-title: Prueba de Informe
 author: AuthorX
 company: CompanyX
 date: 2026-03-24
 version: 1.0
 ---
 
-# Sección 1
+# Prueba de Informe
+
+## Sección 1
 
 En esta descripción quiero incluir [este enlace](https://companyx.com).
 
-## Subsección 1.1
+### Subsección 1.1
 
 Este es un ejemplo de imagen:
 
@@ -20,16 +21,16 @@ Este es un ejemplo de imagen:
 curl 'https://orgx.cdn.companyx.com/api/app1-api/v1/operators/OrgX_bossID/products/PREMIUM_L_MAX/catalogs/new_companyx_orgx_finland_full/languages/en-gb/live?channelPids=LCH90434%2CLCH90435%2CLCH90536&start=2026-03-21T23%3A00%3A00.000Z&end=2026-03-22T22%3A59%3A59.999Z'
 -```
 
-## Subsección con tabla
+### Subsección con tabla
 
 | Encabezado 1 | Encabezado 2 | Encabezado 3 |
 |---|---|---|
 |Prueba 1|Prueba 2|Prueba 3|
 |Prueba 4|Prueba 5|Prueba 6|
 
-# Sección 2
+## Sección 2
 
-## Subsección 2.1
+### Subsección 2.1
 
 Subsección con una lista de viñetas:
 
@@ -37,7 +38,7 @@ Subsección con una lista de viñetas:
 * Prueba 2
 * Prueba 3
 
-# Bloques destacados (callouts)
+## Bloques destacados (callouts)
 
 Puedes resaltar un párrafo o bloque completo usando comandos `/<tipo>-start` … `/<tipo>-end`. Soporta contenido multilínea (listas, **negritas**, `código`, etc.).
 
@@ -56,11 +57,11 @@ Tipos disponibles: `important`, `warning`, `danger`, `note`, `info`, `tip`, `suc
 
 /tip-line Usa la variante de una sola línea con `/<tipo>-line` para avisos breves.
 
-# Ejemplos de Chart.js
+## Ejemplos de Chart.js
 
 A continuación se muestran ejemplos de cada tipo de gráfico soportado por Chart.js:
 
-## 1. Gráfico de Barras
+### 1. Gráfico de Barras
 -```chart-bar
 {
   "labels": ["January", "February", "March", "April"],
@@ -76,7 +77,7 @@ A continuación se muestran ejemplos de cada tipo de gráfico soportado por Char
 
 /new-page
 
-## 2. Gráfico de Líneas
+### 2. Gráfico de Líneas
 -```chart-line
 {
   "labels": ["Mon", "Tue", "Wed", "Thu", "Fri"],
@@ -90,7 +91,7 @@ A continuación se muestran ejemplos de cada tipo de gráfico soportado por Char
 }
 -```
 
-## 3. Gráfico de Tarta
+### 3. Gráfico de Tarta
 -```chart-pie
 {
   "labels": ["Desktop", "Mobile", "Tablet"],
@@ -107,7 +108,7 @@ A continuación se muestran ejemplos de cada tipo de gráfico soportado por Char
 
 /new-page
 
-## 4. Gráfico de Rosca
+### 4. Gráfico de Rosca
 -```chart-doughnut
 {
   "labels": ["Red", "Green", "Yellow"],
@@ -118,7 +119,7 @@ A continuación se muestran ejemplos de cada tipo de gráfico soportado por Char
 }
 -```
 
-## 5. Gráfico de Radar
+### 5. Gráfico de Radar
 -```chart-radar
 {
   "labels": ["Eating", "Drinking", "Sleeping", "Designing", "Coding", "Cycling", "Running"],
@@ -138,7 +139,7 @@ A continuación se muestran ejemplos de cada tipo de gráfico soportado por Char
 
 /new-page
 
-## 6. Gráfico de Área Polar
+### 6. Gráfico de Área Polar
 -```chart-polarArea
 {
   "labels": ["Red", "Green", "Yellow", "Grey", "Blue"],
@@ -156,7 +157,7 @@ A continuación se muestran ejemplos de cada tipo de gráfico soportado por Char
 }
 -```
 
-## 7. Gráfico de Burbujas
+### 7. Gráfico de Burbujas
 -```chart-bubble
 {
   "datasets": [{
@@ -177,7 +178,7 @@ A continuación se muestran ejemplos de cada tipo de gráfico soportado por Char
 
 /new-page
 
-## 8. Gráfico de Dispersión
+### 8. Gráfico de Dispersión
 -```chart-scatter
 {
   "datasets": [{
@@ -200,7 +201,7 @@ A continuación se muestran ejemplos de cada tipo de gráfico soportado por Char
 }
 -```
 
-## 9. Combinado: 2 Gráficos de Barras
+### 9. Combinado: 2 Gráficos de Barras
 -```chart-bar
 {
   "labels": ["Q1", "Q2", "Q3", "Q4"],
@@ -221,7 +222,7 @@ A continuación se muestran ejemplos de cada tipo de gráfico soportado por Char
 
 /new-page
 
-## 10. Combinado: Barras y Líneas
+### 10. Combinado: Barras y Líneas
 Para combinar estilos, es importante definir el tipo base (ej. `chart-bar`) y luego especificar `"type": "line"` y `"type": "bar"` dentro de cada dataset respectivo:
 
 -```chart-bar
@@ -248,7 +249,7 @@ Para combinar estilos, es importante definir el tipo base (ej. `chart-bar`) y lu
 }
 -```
 
-# Ejemplo de flujos
+## Ejemplo de flujos
 
 -```mermaid
 %%{init: { 'theme': 'base', 'themeVariables': { 'git0': '#E53935', 'git1': '#FB8C00', 'git2': '#00ACC1', 'git3': '#1E88E5', 'git4': '#43A047', 'git5': '#FDD835', 'git6': '#8E24AA' }, 'gitGraph': { 'rotateCommitLabel': true, 'mainBranchName': 'main' } } }%%
@@ -302,4 +303,32 @@ gitGraph
     
     checkout develop
     merge feature/C
+-```
+
+/new-page
+
+### Diagrama de secuencia
+
+Los bloques `sequenceDiagram` se renderizan como diagramas mermaid sin necesidad de escribir `mermaid`:
+
+-```sequenceDiagram
+    participant App1
+    participant SX
+    participant serviceY
+    App1->>SX: GET /catalogs
+    SX->>serviceY: GET /channels
+    serviceY-->>SX: 502 Bad Gateway
+    SX-->>App1: 502 Bad Gateway
+    App1-->>App1: 424 Failed Dependency
+-```
+
+### Diagrama de flujo
+
+Los bloques `flowchart` también se renderizan como mermaid (admite dirección, ej. `flowchart LR`):
+
+-```flowchart LR
+    A[Petición] --> B{¿Cache?}
+    B -- Sí --> C[Respuesta cacheada]
+    B -- No --> D[Llamada a serviceY]
+    D --> E[Respuesta]
 -```

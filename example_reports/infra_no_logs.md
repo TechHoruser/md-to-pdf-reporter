@@ -1,16 +1,17 @@
 ---
-title: Infrastructure Error Report - Missing Logs in Kibana
 author: AuthorX
 company: CompanyX
 date: 2026-03-25
 version: 1.0
 ---
 
-# Context
+# Infrastructure Error Report - Missing Logs in Kibana
+
+## Context
 
 On March 25, 2026, it was identified that App1 logs for the OrgY production environment were not being ingested into Kibana/Elasticsearch. The primary symptom was a lack of visibility into App1 application logs, which notably prevented the tracing of failing API queries, such as HTTP 424 dependency errors. 
 
-# Incident Analysis
+## Incident Analysis
 
 Upon reviewing the anomalies with the infrastructure team (PersonY), the following timeline and evidence were established:
 
@@ -29,12 +30,12 @@ curl 'https://orgy.cdn.companyx.com/api/app1-api/v1/operators/OrgY_bossID/produc
   ...
 -```
 
-# Actions Taken
+## Actions Taken
 
 * **Local Reproduction:** Confirmed that failing `curl` requests persistently returned an HTTP 424 as expected.
 * **Manual Intervention:** A manual `drop_logs` action was executed by the infrastructure team to unblock the Fluentd queue, allowing it to resume processing. This led to a partial ingestion recovery observed around 12:53 PM.
 
-# Impact
+## Impact
 
 * **Loss of Telemetry:** Total loss of App1/OrgY application logs and event traces from the afternoon of March 24, 2026, until approximately 12:53 PM on March 25, 2026.
 
@@ -42,7 +43,7 @@ curl 'https://orgy.cdn.companyx.com/api/app1-api/v1/operators/OrgY_bossID/produc
 
 * **Data Integrity:** A potential trade-off exists regarding policy implementation; proactive steps to release buffer space implicitly lead to dropped older logs during prolonged infrastructure blockages.
 
-# Next Steps
+## Next Steps
 
 * **Ingestion Monitoring:** Actively monitor log ingestion to ensure all new indices correctly catch up to current API traffic patterns.
 * **Scale Cluster Capacity:** Proceed with the planned deployment of 5 additional nodes to the Elasticsearch cluster to mitigate overall shard saturation.

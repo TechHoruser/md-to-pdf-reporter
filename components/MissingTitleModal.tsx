@@ -40,8 +40,8 @@ export function MissingTitleModal({ open, onCancel, onConfirm }: MissingTitleMod
 
         <form onSubmit={handleSubmit} className="px-6 py-5">
           <p className="mb-4 text-sm text-slate-700">
-            No se detecto un <span className="font-mono">title</span> valido en el markdown. Ingresa un titulo
-            para continuar con la generacion del PDF.
+            No se detecto un encabezado <span className="font-mono"># Titulo</span> en el markdown. Ingresa un
+            titulo para continuar con la generacion del PDF.
           </p>
 
           <label className="mb-4 block text-sm font-medium text-slate-700" htmlFor="missing-title-input">
@@ -56,7 +56,7 @@ export function MissingTitleModal({ open, onCancel, onConfirm }: MissingTitleMod
             className="mb-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
             autoFocus
           />
-          <p className="text-xs text-slate-500">Este valor se guardara en el frontmatter como resuelto.</p>
+          <p className="text-xs text-slate-500">Se insertara como <span className="font-mono"># Titulo</span> al inicio del documento.</p>
 
           <div className="mt-6 flex justify-end gap-3 border-t border-slate-200 pt-4">
             <button

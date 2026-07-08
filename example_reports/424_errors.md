@@ -1,21 +1,22 @@
 ---
-title: 424 App1 Error Report - OrgX
 author: AuthorX
 company: CompanyX
 date: 2026-03-24
 version: 1.0
 ---
 
-# Context
+# 424 App1 Error Report - OrgX
+
+## Context
 OrgX reports that app performance is below expectations, likely due to 424 errors returned by App1. These occur when a request depends on another that has failed (**Failed Dependency**).
 
-# Incident Analysis
+## Incident Analysis
 Analyzing logs from the last 72 hours (OrgX and OrgY), we found that the 424 error primarily occurs during requests to **SX (serviceX)**. Some have returned a **502 (Bad Gateway)** while others have triggered policy violations, leading to the 424 in App1:
 
 1.  **Timeout**: Requests exceeding the time limit. This may be due to poor caching or inadequate maintenance.
 2.  **Circuit Breaker**: Triggered by high load or performance issues in dependent services.
 
-# Discussion with the SX Team
+## Discussion with the SX Team
 After reviewing the logs with SX, they confirmed that the root cause is **serviceY**. The failure cascade is as follows:
 **serviceY (502) -> SX (502) -> App1 (424)**.
 
@@ -23,14 +24,14 @@ After reviewing the logs with SX, they confirmed that the root cause is **servic
 
 The serviceY team is currently addressing the performance issue in [this ticket](https://company-content.atlassian.net/browse/ITEM-8041).
 
-# Next Steps
+## Next Steps
 * **Monitoring:** We expect these 424 codes to stop once ticket [ITEM-8041](https://company.atlassian.net/browse/ITEM-8041) is in production. We will monitor this.
 * **Logging Improvement:** We will update the App1 log to display more information regarding what the API returns (HTTP and body) in case of an error.
 * **App1 Adjustment:** We will evaluate a potential change of the returned error code (from 424 to 502), including a descriptive body.
 
-# Examples of requests that returned a 424 error:
+## Examples of requests that returned a 424 error:
 
-## 502 Error
+### 502 Error
 
 -```log
 ====================================================================================================
@@ -44,7 +45,7 @@ TRACE_ID: 1c30274e84d486647d1ce19eb8edb079 | EVENTS: 6 | START: 2026-03-20T18:21
 [2026-03-20T18:21:17.496698112+00:00] [INFO] [app1] <--- App1 OUT -> [GET] /api/app1-api/v1/operators/OrgX_bossID/products/PREMIUM_L_MAX/catalogs/new_companyx_orgx_finland_full/languages/fi-fi/live?channelPids=LCH90295&start=2026-03-20T18%3A21%3A16.553Z&end=2026-03-20T18%3A21%3A26.553Z 424 59ms
 -````
 
-## Timeout Policy Error
+### Timeout Policy Error
 
 -```log
 ====================================================================================================
@@ -64,7 +65,7 @@ TRACE_ID: e3192acb7a3099a5d62fffcb7d2cd76a | EVENTS: 12 | START: 2026-03-21T09:0
 [2026-03-21T09:00:20.980968459+00:00] [INFO] [app1] <--- App1 OUT -> [GET] /api/app1-api/v1/operators/OrgX_FI_bossID/products/PREMIUM_FI_S_SMALL/catalogs/new_companyx_orgx_finland_full/languages/fi-fi/live?channelPids=LCH90289&start=2026-03-21T09%3A00%3A00.153Z&end=2026-03-21T09%3A00%3A10.153Z 424 8.1s
 -```
 
-## Circuit Breaker Policy Error
+### Circuit Breaker Policy Error
 
 -```log
 ====================================================================================================

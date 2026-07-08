@@ -1,4 +1,4 @@
-export type MetadataKey = 'author' | 'company' | 'title' | 'version' | 'date' | 'main-color';
+export type MetadataKey = 'author' | 'company' | 'version' | 'date' | 'main-color';
 
 type ParsedMetadataEntry = {
   value: string;
@@ -18,7 +18,6 @@ const FRONTMATTER_SEPARATOR = /^---\s*$/;
 export const SUPPORTED_METADATA_KEYS: MetadataKey[] = [
   'author',
   'company',
-  'title',
   'version',
   'date',
   'main-color'
@@ -248,55 +247,40 @@ export function normalizeDashedCodeFences(markdown: string): string {
     .join('\n');
 }
 
-export type HeadingAnalysis = {
-  h1Count: number;
-  h2Count: number;
-};
-
-export function analyzeHeadingStructure(markdown: string): HeadingAnalysis {
+// El título del documento es el primer encabezado `# ` del cuerpo del
+// markdown (fuera de bloques de código). Ya no se lee del frontmatter.
+export function extractTitle(markdown: string): string {
   const parsed = parseLeadingMetadata(markdown);
   const content = parsed.hasFrontmatter ? parsed.body : markdown;
 
   let inCodeBlock = false;
-  let h1Count = 0;
-  let h2Count = 0;
-
   for (const line of content.split('\n')) {
-    if (/^(`{3,}|~{3,})/.test(line)) {
+    if (/^\s*-?(`{3,}|~{3,})/.test(line)) {
       inCodeBlock = !inCodeBlock;
       continue;
     }
     if (inCodeBlock) continue;
 
-    if (/^# /.test(line)) h1Count++;
-    else if (/^## /.test(line)) h2Count++;
+    const match = line.match(/^# +(.*\S)/);
+    if (match) {
+      return match[1].trim();
+    }
   }
 
-  return { h1Count, h2Count };
+  return '';
 }
 
-export function promoteHeadings(markdown: string): string {
+// Inserta `# <title>` al inicio del cuerpo (después del frontmatter si existe).
+export function insertTitleHeading(markdown: string, title: string): string {
   const parsed = parseLeadingMetadata(markdown);
-  const frontmatter = parsed.hasFrontmatter
-    ? markdown.slice(0, markdown.length - parsed.body.length)
-    : '';
-  const content = parsed.hasFrontmatter ? parsed.body : markdown;
+  const heading = `# ${title.trim()}`;
 
-  let inCodeBlock = false;
-  const lines = content.split('\n').map((line) => {
-    if (/^(`{3,}|~{3,})/.test(line)) {
-      inCodeBlock = !inCodeBlock;
-      return line;
-    }
-    if (inCodeBlock) return line;
+  if (!parsed.hasFrontmatter) {
+    const body = markdown.replace(/^\n+/, '');
+    return body ? `${heading}\n\n${body}` : `${heading}\n`;
+  }
 
-    // Eliminar la línea H1 (el único #)
-    if (/^# /.test(line)) return null;
-    // Promover los demás títulos un nivel
-    if (/^#{2,} /.test(line)) return line.slice(1);
-    return line;
-  });
-
-  const promoted = lines.filter((l) => l !== null).join('\n');
-  return frontmatter + promoted;
+  const frontmatter = markdown.slice(0, markdown.length - parsed.body.length).replace(/\n+$/, '\n');
+  const body = parsed.body.replace(/^\n+/, '');
+  return body ? `${frontmatter}\n${heading}\n\n${body}` : `${frontmatter}\n${heading}\n`;
 }
